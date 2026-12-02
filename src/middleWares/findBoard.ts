@@ -36,6 +36,6 @@ export const findBoard = async (
     }
     next();
   } catch (err) {
-    throw new Error(err.message);
+    console.log(err);
   }
 };

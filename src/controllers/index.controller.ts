@@ -1,5 +1,6 @@
 import { addMember } from "./addMember.controller";
 import { allOrganizations } from "./allOrganizations";
+import { createBoard } from "./createBoard.controller";
 import { createOrganization } from "./createOrganization";
 import { removeMember } from "./removeMember.controller";
 import { removeOrganization } from "./removeOrganization.controller";
@@ -13,4 +14,5 @@ export const indexController = {
   removeMember,
   removeOrganization,
   allOrganizations,
+  createBoard,
 };

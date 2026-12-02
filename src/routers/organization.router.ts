@@ -45,11 +45,3 @@ orgRouter.post(
   indexMiddleware.verifyMember,
   indexController.removeMember,
 );
-
-orgRouter.post(
-  "/create-board/:orgId",
-  indexMiddleware.verifyToken,
-  indexMiddleware.verifyUser,
-  indexMiddleware.verifyOrganization,
-  indexMiddleware.verifyAdmin,
-);

@@ -1,3 +1,4 @@
+import { findBoard } from "./findBoard";
 import { verifyAdmin } from "./verifyAdmin";
 import { verifyMember } from "./verifyMember";
 import { verifyOrganization } from "./verifyOrganization";
@@ -12,4 +13,5 @@ export const indexMiddleware = {
   verifyUserFromName,
   verifyMember,
   verifyOrganization,
+  findBoard,
 };

@@ -1,13 +1,16 @@
 import type { Request, Response } from "express";
 import { prisma } from "../../lib/prisma";
-import { createBoardSchema } from "../middleWares/findBoard";
 import { statusCode } from "../../types/enums/statusCode";
+import z from "zod";
 
+export const createBoardSchema = z.object({
+  boardName: z.string().min(7),
+});
 export const createBoard = async (req: Request, res: Response) => {
   const { data, success, error } = createBoardSchema.safeParse(req.body);
   if (!success) {
     res.status(statusCode.userSideError).json({
-      message: "Org data is invalid",
+      message: "data is invalid",
       error,
     });
     return;
@@ -15,6 +18,23 @@ export const createBoard = async (req: Request, res: Response) => {
   const orgId = req.orgId;
   if (orgId == null) {
     return;
+  }
+  const boardName = data.boardName;
+  try {
+    const findBoard = await prisma.board.findFirst({
+      where: {
+        orgId: orgId,
+        title: boardName,
+      },
+    });
+    if (findBoard) {
+      res.status(statusCode.userSideError).json({
+        message: "Board already existed",
+      });
+      return;
+    }
+  } catch (err) {
+    console.log(err);
   }
   try {
     await prisma.board.create({

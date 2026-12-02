@@ -10,14 +10,15 @@ boardRouter.post(
   indexMiddleware.verifyUser,
   indexMiddleware.verifyOrganization,
   indexMiddleware.verifyAdmin,
-  indexMiddleware.findBoard,
   indexController.createBoard,
 );
 
-boardRouter.post("/remove-board/:orgId",
+boardRouter.post(
+  "/remove-board/:orgId/:boardId",
   indexMiddleware.verifyToken,
   indexMiddleware.verifyUser,
   indexMiddleware.verifyOrganization,
   indexMiddleware.verifyAdmin,
-  indexMiddleware.findBoard
-)
+  indexMiddleware.findBoard,
+  indexController.removeBoard,
+);

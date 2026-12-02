@@ -3,37 +3,34 @@ import z from "zod";
 import { statusCode } from "../../types/enums/statusCode";
 import { prisma } from "../../lib/prisma";
 
-export const createBoardSchema = z.object({
-  boardName: z.string().min(7),
-});
 
 export const findBoard = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  const { data, success, error } = createBoardSchema.safeParse(req.body);
-  if (!success) {
+  const boardId =Number(req.params.boardId )
+  if (boardId == null) {
     res.status(statusCode.userSideError).json({
-      message: "Invalid data format",
+      message: " data missing-bId",
     });
     return;
   }
-  const boardName = data.boardName;
   const orgId = req.orgId;
   try {
     const findBoard = await prisma.board.findFirst({
       where: {
         orgId: orgId,
-        title: boardName,
+        id:boardId
       },
     });
-    if (findBoard) {
+    if (!findBoard) {
       res.status(statusCode.userSideError).json({
-        message: "Board already existed",
+        message: "Board is not exist",
       });
       return;
     }
+    req.boardId= boardId
     next();
   } catch (err) {
     console.log(err);

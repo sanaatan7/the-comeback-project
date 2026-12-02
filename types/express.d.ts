@@ -8,6 +8,7 @@ declare global {
       isMember?: Boolean;
       isAdmin?: Boolean;
       orgName?: string;
+      boardId?: number;
     }
   }
 }

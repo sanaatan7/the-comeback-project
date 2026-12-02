@@ -7,6 +7,7 @@ orgRouter.post(
   "/create-organization",
   indexMiddleware.verifyToken,
   indexMiddleware.verifyUser,
+  indexMiddleware.findOrgByName,
   indexController.createOrganization,
 );
 orgRouter.post(

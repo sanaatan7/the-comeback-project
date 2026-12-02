@@ -10,7 +10,7 @@ export const verifyOrganization = async (
   const orgId = Number(req.params.orgId);
   if (!orgId) {
     res.status(statusCode.userSideError).json({
-      message: "Organization is missing",
+      message: "Organization id is missing",
     });
     return;
   }
@@ -27,7 +27,6 @@ export const verifyOrganization = async (
       return;
     }
     req.orgId = findOrg.id;
-    console.log(`here is ${findOrg.id}`);
     next();
   } catch (err) {
     console.log(err);

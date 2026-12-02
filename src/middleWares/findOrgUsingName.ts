@@ -4,7 +4,6 @@ import { statusCode } from "../../types/enums/statusCode";
 import { prisma } from "../../lib/prisma";
 
 export const createOrganizationSchema = z.object({
-  name: z.string().min(7),
   orgName: z.string(),
 });
 

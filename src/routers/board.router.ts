@@ -13,3 +13,11 @@ boardRouter.post(
   indexMiddleware.findBoard,
   indexController.createBoard,
 );
+
+boardRouter.post("/remove-board/:orgId",
+  indexMiddleware.verifyToken,
+  indexMiddleware.verifyUser,
+  indexMiddleware.verifyOrganization,
+  indexMiddleware.verifyAdmin,
+  indexMiddleware.findBoard
+)

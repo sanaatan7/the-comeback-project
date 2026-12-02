@@ -7,7 +7,7 @@ declare global {
       orgId?: number;
       isMember?: Boolean;
       isAdmin?: Boolean;
-      body
+      orgName?: string;
     }
   }
 }

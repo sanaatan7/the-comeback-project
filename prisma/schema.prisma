@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int                  @id @default(autoincrement())
+  username     String               @unique
+  password     String
+  admin        Organization[]
+  orMember     OrganizationMember[]
+  boardMembers BoardMember[]
+}
+
+model Organization {
+  id      Int                  @id @default(autoincrement())
+  name    String               @unique
+  admin   Int
+  user    User                 @relation(fields: [admin], references: [id], onDelete: Cascade)
+  boards  Board[]
+  members OrganizationMember[]
+}
+
+model OrganizationMember {
+  organizationId Int
+  orgMember      Int
+  org            Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [orgMember], references: [id], onDelete: Cascade)
+
+  @@id([orgMember, organizationId])
+}
+
+model Board {
+  id           Int           @id @default(autoincrement())
+  title        String        @unique
+  orgId        Int
+  org          Organization  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  issues       Issue[]
+  boardMembers BoardMember[]
+
+  @@unique([orgId, title])
+}
+
+model BoardMember {
+  boardId     Int
+  boardMember Int
+  user        User  @relation(fields: [boardMember], references: [id], onDelete: Cascade)
+  board       Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  @@unique([boardId, boardMember])
+}
+
+model Issue {
+  id      Int    @id @default(autoincrement())
+  details String
+  boardId Int
+  board   Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+}

@@ -12,6 +12,12 @@ datasource db {
   provider = "postgresql"
 }
 
+enum taskStatus {
+  pending
+  onging
+  done
+}
+
 model User {
   id           Int                  @id @default(autoincrement())
   username     String               @unique
@@ -60,8 +66,9 @@ model BoardMember {
 }
 
 model Issue {
-  id      Int    @id @default(autoincrement())
+  id      Int        @id @default(autoincrement())
   details String
   boardId Int
-  board   Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  board   Board      @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  status  taskStatus @default(pending)
 }

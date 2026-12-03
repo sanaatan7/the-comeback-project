@@ -49,3 +49,11 @@ boardRouter.get(
   indexMiddleware.verifyOrganization,
   indexController.getAllBoards,
 );
+
+boardRouter.post(
+  "/add-issue/:orgId/:boardId",
+  indexMiddleware.verifyToken,
+  indexMiddleware.verifyUser,
+  indexMiddleware.verifyAdmin,
+  indexMiddleware.verifyOrganization,
+);

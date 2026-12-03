@@ -1,3 +1,6 @@
+-- CreateEnum
+CREATE TYPE "taskStatus" AS ENUM ('pending', 'onging', 'done');
+
 -- CreateTable
 CREATE TABLE "User" (
     "id" SERIAL NOT NULL,
@@ -44,6 +47,7 @@ CREATE TABLE "Issue" (
     "id" SERIAL NOT NULL,
     "details" TEXT NOT NULL,
     "boardId" INTEGER NOT NULL,
+    "status" "taskStatus" NOT NULL DEFAULT 'pending',
 
     CONSTRAINT "Issue_pkey" PRIMARY KEY ("id")
 );
@@ -62,6 +66,9 @@ CREATE UNIQUE INDEX "Board_orgId_title_key" ON "Board"("orgId", "title");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "BoardMember_boardId_boardMember_key" ON "BoardMember"("boardId", "boardMember");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Issue_details_key" ON "Issue"("details");
 
 -- AddForeignKey
 ALTER TABLE "Organization" ADD CONSTRAINT "Organization_admin_fkey" FOREIGN KEY ("admin") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

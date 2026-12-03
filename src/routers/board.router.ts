@@ -54,6 +54,7 @@ boardRouter.post(
   "/add-issue/:orgId/:boardId",
   indexMiddleware.verifyToken,
   indexMiddleware.verifyUser,
-  indexMiddleware.verifyAdmin,
   indexMiddleware.verifyOrganization,
+  indexMiddleware.verifyAdmin,
+  indexController.addIssue,
 );

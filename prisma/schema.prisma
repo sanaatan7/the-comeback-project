@@ -47,7 +47,7 @@ model OrganizationMember {
 
 model Board {
   id           Int           @id @default(autoincrement())
-  title        String        @unique
+  title        String        
   orgId        Int
   org          Organization  @relation(fields: [orgId], references: [id], onDelete: Cascade)
   issues       Issue[]
@@ -67,7 +67,7 @@ model BoardMember {
 
 model Issue {
   id      Int        @id @default(autoincrement())
-  details String
+  details String  @unique
   boardId Int
   board   Board      @relation(fields: [boardId], references: [id], onDelete: Cascade)
   status  taskStatus @default(pending)

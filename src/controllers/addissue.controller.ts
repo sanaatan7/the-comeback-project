@@ -1,16 +1,26 @@
 import type { Request, Response } from "express";
 import { statusCode } from "../../types/enums/statusCode";
 import { prisma } from "../../lib/prisma";
+import z from "zod";
+
+const createIssueSchema = z.object({
+  details: z.string().min(10),
+});
 
 export const addIssue = async (req: Request, res: Response) => {
   const { boardId, orgId } = req.params;
+  const { data, success, error } = createIssueSchema.safeParse(req.body);
+  if (!success) {
+    return res.status(statusCode.userSideError).json({
+      error,
+    });
+  }
   if (!boardId || !orgId) {
     return res.status(statusCode.userSideError).json({
       message: "invalid boardId",
     });
   }
   try {
-    
     const findBoard = await prisma.board.findUnique({
       where: {
         orgId: Number(orgId),
@@ -18,10 +28,30 @@ export const addIssue = async (req: Request, res: Response) => {
       },
     });
     if (!findBoard) {
-      res.status(statusCode.userSideError).json({
-        message:"Invalid "
-      })
+      return res.status(statusCode.userSideError).json({
+        message: "Invalid board",
+      });
     }
+    const dupIssue = await prisma.issue.findFirst({
+      where: {
+        details: data.details.toLowerCase(),
+        boardId: Number(boardId),
+      },
+    });
+    if (dupIssue) {
+      return res.status(statusCode.userSideError).json({
+        message: "resolve the isuue - already present",
+      });
+    }
+    await prisma.issue.create({
+      data: {
+        boardId: Number(boardId),
+        details: data.details,
+      },
+    });
+    res.status(statusCode.success).json({
+      message: "Issue created successfully",
+    });
   } catch (err) {
     console.log(err);
     res.status(statusCode.error).json({

@@ -6,7 +6,7 @@ export const verifyMember = async (
   res: Response,
   next: NextFunction,
 ) => {
-  const memberId = req.memberId||req.userId;
+  const memberId = req.memberId;
   const orgId = req.orgId;
   if (!memberId || !orgId) {
     throw new Error("Data Misssing in middleWare");

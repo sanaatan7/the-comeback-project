@@ -22,15 +22,10 @@ export const createBoard = async (req: Request, res: Response) => {
   }
   const boardName = data.boardName;
   try {
-    const findBoard = await prisma.board.findFirst({
+    const findBoard = await prisma.board.findUnique({
       where: {
         orgId: orgId,
         title: boardName,
-        boardMembers: {
-          some: {
-            boardMember: adminId,
-          },
-        },
       },
     });
     if (findBoard) {

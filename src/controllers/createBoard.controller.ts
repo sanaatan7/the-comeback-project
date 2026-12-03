@@ -16,7 +16,8 @@ export const createBoard = async (req: Request, res: Response) => {
     return;
   }
   const orgId = req.orgId;
-  if (orgId == null) {
+  const adminId = req.userId;
+  if (orgId == null || adminId == null) {
     return;
   }
   const boardName = data.boardName;
@@ -25,6 +26,11 @@ export const createBoard = async (req: Request, res: Response) => {
       where: {
         orgId: orgId,
         title: boardName,
+        boardMembers: {
+          some: {
+            boardMember: adminId,
+          },
+        },
       },
     });
     if (findBoard) {

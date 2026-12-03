@@ -28,8 +28,8 @@ create - detelete organization,
 add -remove member from organization
 get all organization -if u r member
 add -remove board
+add - remove member from board
 
 --not done
-add - remove member from board
 get all board
 add-remove issue

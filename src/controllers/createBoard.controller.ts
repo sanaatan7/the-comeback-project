@@ -38,10 +38,16 @@ export const createBoard = async (req: Request, res: Response) => {
     console.log(err);
   }
   try {
-    await prisma.board.create({
+    const theBoard = await prisma.board.create({
       data: {
         title: data.boardName,
         orgId: orgId,
+      },
+    });
+    await prisma.boardMember.create({
+      data: {
+        boardMember: adminId,
+        boardId: theBoard.id,
       },
     });
     res.status(statusCode.success).json({

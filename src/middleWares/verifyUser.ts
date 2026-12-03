@@ -10,10 +10,6 @@ interface TokenPayload extends JwtPayload {
   userId: number;
 }
 
-const orgSchema = z.object({
-  orgTitle: z.string().min(7),
-});
-
 export const verifyUser = async (
   req: Request,
   res: Response,

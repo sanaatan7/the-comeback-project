@@ -8,7 +8,6 @@ export const verifyMember = async (
 ) => {
   const memberId = req.memberId||req.userId;
   const orgId = req.orgId;
-  console.log(memberId, orgId)
   if (!memberId || !orgId) {
     throw new Error("Data Misssing in middleWare");
   }

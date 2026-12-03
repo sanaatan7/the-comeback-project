@@ -42,4 +42,10 @@ boardRouter.post(
   indexController.removeBoardMember,
 );
 
-// boardRouter.get("/all-board")
+boardRouter.get(
+  "/all-board/:orgId",
+  indexMiddleware.verifyToken,
+  indexMiddleware.verifyUser,
+  indexMiddleware.verifyOrganization,
+  indexController.getAllBoards,
+);

@@ -5,7 +5,6 @@ import { statusCode } from "../../types/enums/statusCode";
 export const addBoardMember = async (req: Request, res: Response) => {
   const adminId = req.userId;
   const memberId = req.memberId;
-  const orgId = req.orgId;
   if (adminId == null || memberId == null) {
     console.log("middleware data missing");
     return;
@@ -26,6 +25,20 @@ export const addBoardMember = async (req: Request, res: Response) => {
     if (!theBoard) {
       res.status(statusCode.userSideError).json({
         message: "Invalid board",
+      });
+      return;
+    }
+    const isOrgMember = await prisma.organizationMember.findUnique({
+      where: {
+        orgMember_organizationId: {
+          orgMember: memberId,
+          organizationId: theBoard?.orgId,
+        },
+      },
+    });
+    if (!isOrgMember) {
+      return res.status(statusCode.userSideError).json({
+        message: "Member is not member of board organization",
       });
     }
     const isAdmin = await prisma.organization.findUnique({

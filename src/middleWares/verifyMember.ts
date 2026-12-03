@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../../lib/prisma";
+import { statusCode } from "../../types/enums/statusCode";
 
 export const verifyMember = async (
   req: Request,
@@ -9,7 +10,10 @@ export const verifyMember = async (
   const memberId = req.memberId;
   const orgId = req.orgId;
   if (!memberId || !orgId) {
-    throw new Error("Data Misssing in middleWare");
+    res.status(statusCode.userSideError).json({
+      message: "Internal Error",
+    });
+    return;
   }
 
   try {

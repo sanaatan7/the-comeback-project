@@ -1,15 +1,13 @@
 import type { NextFunction, Request, Response } from "express";
-import z from "zod";
 import { statusCode } from "../../types/enums/statusCode";
 import { prisma } from "../../lib/prisma";
-
 
 export const findBoard = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  const boardId =Number(req.params.boardId )
+  const boardId = Number(req.params.boardId);
   if (boardId == null) {
     res.status(statusCode.userSideError).json({
       message: " data missing-bId",
@@ -21,8 +19,9 @@ export const findBoard = async (
     const findBoard = await prisma.board.findFirst({
       where: {
         orgId: orgId,
-        id:boardId
+        id: boardId,
       },
+      select: { id: true },
     });
     if (!findBoard) {
       res.status(statusCode.userSideError).json({
@@ -30,7 +29,7 @@ export const findBoard = async (
       });
       return;
     }
-    req.boardId= boardId
+    req.boardId = boardId;
     next();
   } catch (err) {
     console.log(err);

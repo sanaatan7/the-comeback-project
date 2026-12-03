@@ -1,5 +1,8 @@
+import { authTodelMember } from "./authToDeleteMember";
+import { boardOfOrg } from "./boardOfOrg";
 import { findBoard } from "./findBoard";
 import { findOrgByName } from "./findOrgUsingName";
+import { memberOfBoard } from "./isMemberOfBoard";
 import { verifyAdmin } from "./verifyAdmin";
 import { verifyMember } from "./verifyMember";
 import { verifyOrganization } from "./verifyOrganization";
@@ -16,4 +19,7 @@ export const indexMiddleware = {
   verifyOrganization,
   findBoard,
   findOrgByName,
+  boardOfOrg,
+  authTodelMember,
+  memberOfBoard,
 };

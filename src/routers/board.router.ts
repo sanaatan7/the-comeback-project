@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { indexMiddleware } from "../middleWares/index.middleware";
 import { indexController } from "../controllers/index.controller";
+import { boardOfOrg } from "../middleWares/boardOfOrg";
 const boardRouter = Router();
 
 export default boardRouter;
@@ -22,3 +23,23 @@ boardRouter.post(
   indexMiddleware.findBoard,
   indexController.removeBoard,
 );
+
+boardRouter.post(
+  "/add-member/:memberName/:boardId",
+  indexMiddleware.verifyToken,
+  indexMiddleware.verifyUser,
+  indexMiddleware.verifyUserFromName,
+  indexController.addBoardMember,
+);
+boardRouter.post(
+  "/remove-member/:memberName/:boardId",
+  indexMiddleware.verifyToken,
+  indexMiddleware.verifyUser,
+  indexMiddleware.verifyUserFromName,
+  indexMiddleware.boardOfOrg,
+  indexMiddleware.authTodelMember,
+  indexMiddleware.memberOfBoard,
+  indexController.removeBoardMember,
+);
+
+// boardRouter.get("/all-board")

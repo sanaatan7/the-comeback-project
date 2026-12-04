@@ -11,6 +11,7 @@ import { removeMember } from "./removeMember.controller";
 import { removeOrganization } from "./removeOrganization.controller";
 import { signin } from "./signin.controller";
 import { signup } from "./signup.controller";
+import { removeIssue } from "./removeIssue.controller";
 export const indexController = {
   signup,
   signin,
@@ -25,4 +26,5 @@ export const indexController = {
   removeBoardMember,
   getAllBoards,
   addIssue,
+  removeIssue,
 };

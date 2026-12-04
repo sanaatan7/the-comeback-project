@@ -16,23 +16,7 @@ export const addIssue = async (req: Request, res: Response) => {
     });
   }
   const issueDetails = data.details.toLowerCase();
-  if (!boardId || !orgId) {
-    return res.status(statusCode.userSideError).json({
-      message: "invalid boardId",
-    });
-  }
   try {
-    const findBoard = await prisma.board.findFirst({
-      where: {
-        orgId: Number(orgId),
-        id: Number(boardId),
-      },
-    });
-    if (!findBoard) {
-      return res.status(statusCode.userSideError).json({
-        message: "Invalid board",
-      });
-    }
     const dupIssue = await prisma.issue.findFirst({
       where: {
         details: issueDetails,

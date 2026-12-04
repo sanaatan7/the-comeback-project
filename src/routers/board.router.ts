@@ -55,5 +55,16 @@ boardRouter.post(
   indexMiddleware.verifyUser,
   indexMiddleware.verifyOrganization,
   indexMiddleware.verifyAdmin,
+  indexMiddleware.findBoard,
   indexController.addIssue,
+);
+
+boardRouter.post(
+  "/remove-issue/:orgId/:boardId/:issueId",
+  indexMiddleware.verifyToken,
+  indexMiddleware.verifyUser,
+  indexMiddleware.verifyOrganization,
+  indexMiddleware.verifyAdmin,
+  indexMiddleware.findBoard,
+  indexController.removeIssue,
 );

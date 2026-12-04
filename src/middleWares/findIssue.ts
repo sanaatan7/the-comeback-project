@@ -1,0 +1,1 @@
+export const findIssue = async (req: Request, res: Response, next: NextFunction) => {

@@ -10,7 +10,7 @@ export const createBoard = async (req: Request, res: Response) => {
   const { data, success, error } = createBoardSchema.safeParse(req.body);
   if (!success) {
     res.status(statusCode.userSideError).json({
-      message: "data is invalid",
+      message: "Invalid data format",
       error,
     });
     return;

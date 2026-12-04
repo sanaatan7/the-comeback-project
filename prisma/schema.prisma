@@ -67,7 +67,7 @@ model BoardMember {
 
 model Issue {
   id      Int        @id @default(autoincrement())
-  details String  @unique
+  details String  
   boardId Int
   board   Board      @relation(fields: [boardId], references: [id], onDelete: Cascade)
   status  taskStatus @default(pending)
